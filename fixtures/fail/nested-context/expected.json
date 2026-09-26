@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md",
+    "2 - Operations/VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "2 - Operations/VDR.md",
+      "line": 12,
+      "column": 1,
+      "level": "error",
+      "rule": "nested-context",
+      "requirements": [
+        "R4.9"
+      ],
+      "message": "Context of a nested file does not reference the root file (for example @\"/VDR.md\")"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

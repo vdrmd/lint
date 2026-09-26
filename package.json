@@ -1,0 +1,51 @@
+{
+  "name": "@vdrmd/lint",
+  "version": "0.1.0",
+  "description": "Linter for VDR.md data rooms (beta)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vdrmd-lint": "build/src/cli.js"
+  },
+  "exports": {
+    ".": "./build/src/index.js"
+  },
+  "files": [
+    "build/src",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf build && tsc -p .",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test build/test/*.test.js",
+    "readme": "npm run build && node scripts/readme.mjs",
+    "snapshots": "npm run build && node scripts/snapshots.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vdrmd/lint.git"
+  },
+  "keywords": [
+    "vdrmd",
+    "vdr",
+    "data-room",
+    "lint",
+    "markdown"
+  ],
+  "dependencies": {
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm-table": "^2.0.0",
+    "micromark-extension-gfm-table": "^2.1.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

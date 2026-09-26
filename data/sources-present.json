@@ -1,0 +1,4 @@
+{
+  "exemptSections": ["Contents", "Restricted material", "Changelog"],
+  "unsourcedMarkers": ["management estimate", "not supported by any source document", "no source document"]
+}

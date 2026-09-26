@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 15,
+      "column": 20,
+      "level": "warning",
+      "rule": "instructions-placement",
+      "requirements": [
+        "R11.1",
+        "R11.2"
+      ],
+      "message": "Text addressed to the reader (\"Please\"); the body should only state facts, and instructions belong in the Instructions header"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 1
+  }
+}

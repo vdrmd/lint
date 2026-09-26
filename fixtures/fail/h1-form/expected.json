@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 3,
+      "column": 1,
+      "level": "error",
+      "rule": "h1-form",
+      "requirements": [
+        "R4.5"
+      ],
+      "message": "Title does not include the legal name \"Fenwick Marsh Sensors Ltd\""
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

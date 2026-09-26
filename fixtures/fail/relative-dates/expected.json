@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 15,
+      "column": 24,
+      "level": "warning",
+      "rule": "relative-dates",
+      "requirements": [
+        "R5.1"
+      ],
+      "message": "Relative time expression \"recently\"; state an absolute date or period"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 1
+  }
+}

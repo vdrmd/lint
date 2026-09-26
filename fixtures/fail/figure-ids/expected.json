@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 29,
+      "column": 1,
+      "level": "error",
+      "rule": "figure-ids",
+      "requirements": [
+        "R8.2"
+      ],
+      "message": "Figure id 1.1 is already used at VDR.md:23"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

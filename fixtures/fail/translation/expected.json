@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.fr.md",
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.fr.md",
+      "line": 10,
+      "column": 1,
+      "level": "error",
+      "rule": "translation",
+      "requirements": [
+        "R2.15"
+      ],
+      "message": "Content-Language \"de-DE\" does not match the locale \"fr\" in the file name"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

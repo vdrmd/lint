@@ -1,0 +1,10 @@
+{
+  "patterns": [
+    "\\b(?:last|this|next|past|coming|previous|current) (?:week|month|quarter|half|year|fiscal year|financial year)\\b",
+    "\\brecently\\b",
+    "\\bin recent (?:days|weeks|months|quarters|years)\\b",
+    "\\b(?:yesterday|tomorrow)\\b",
+    "\\b(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|several|a few|\\d+) (?:days?|weeks?|months?|quarters?|years?) ago\\b"
+  ],
+  "exemptWhenFollowedBy": "^\\s+(?:of|in|ended|ending)\\s+(?:the\\s+)?(?:fiscal\\s+|financial\\s+|calendar\\s+)?(?:year\\s+)?(?:FY\\s?)?\\d{4}"
+}

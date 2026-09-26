@@ -1,0 +1,10 @@
+{
+  "terms": [
+    { "term": "ARR", "patterns": [["\\bARR\\b", "u"]], "labels": ["ARR", "annual recurring revenue"] },
+    { "term": "net revenue retention", "patterns": [["\\bnet revenue retention\\b", "iu"], ["\\bNRR\\b", "u"]], "labels": ["net revenue retention", "NRR", "net dollar retention", "NDR"] },
+    { "term": "gross revenue retention", "patterns": [["\\bgross revenue retention\\b", "iu"], ["\\bGRR\\b", "u"]], "labels": ["gross revenue retention", "GRR", "gross dollar retention", "GDR"] },
+    { "term": "adjusted EBITDA", "patterns": [["\\badjusted EBITDA\\b", "iu"]], "labels": ["adjusted EBITDA"] },
+    { "term": "bookings", "patterns": [["\\bbookings\\b", "iu"]], "labels": ["bookings"] },
+    { "term": "churn", "patterns": [["\\bchurn\\b", "iu"]], "labels": ["churn", "churn rate"] }
+  ]
+}

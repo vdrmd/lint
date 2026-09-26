@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 12,
+      "column": 1,
+      "level": "error",
+      "rule": "root-sections",
+      "requirements": [
+        "R4.6"
+      ],
+      "message": "VDR.md is in the room root and has no ## Contents section"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

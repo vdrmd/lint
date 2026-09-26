@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 12,
+      "column": 1,
+      "level": "error",
+      "rule": "context",
+      "requirements": [
+        "R4.2"
+      ],
+      "message": "Context (the text between the level-1 heading and the first level-2 heading) does not name the company as \"Fenwick Marsh Sensors Ltd\""
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

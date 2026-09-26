@@ -1,0 +1,13 @@
+{
+  "currencyCodes": ["AUD", "BRL", "CAD", "CHF", "CNY", "DKK", "EUR", "GBP", "HKD", "ILS", "INR", "JPY", "KRW", "MXN", "NOK", "NZD", "PLN", "SEK", "SGD", "USD", "ZAR"],
+  "currencySymbols": ["$", "€", "£", "¥", "₹", "₩", "₪"],
+  "currencyWords": ["dollar", "dollars", "euro", "euros", "pound sterling", "pounds sterling", "sterling", "Swiss franc", "Swiss francs", "yen"],
+  "fiscalInBody": ["\\bFY ?\\d{2,4}\\b", "\\bfiscal (?:year|quarter|half)s?\\b", "\\bfinancial years?\\b", "\\bGeschäftsjahr"],
+  "fiscalInContext": [
+    "\\bfiscal years?\\b",
+    "\\bfinancial years?\\b",
+    "\\bFY ?\\d{2,4}\\b[^.]*\\b(?:ends?|ended|ending|runs?|means?|refers? to|covers?|is the)\\b",
+    "\\bGeschäftsjahr",
+    "\\bexercice\\b"
+  ]
+}

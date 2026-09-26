@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 20,
+      "column": 35,
+      "level": "error",
+      "rule": "refs-resolve",
+      "requirements": [
+        "R6.4"
+      ],
+      "message": "Reference @\"2 - Price List.txt\" does not resolve: no file or folder \"2 - Price List.txt\" in the room"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

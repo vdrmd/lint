@@ -1,0 +1,17 @@
+{
+  "unitTokens": [
+    "aud", "brl", "cad", "chf", "cny", "dkk", "eur", "gbp", "hkd", "ils", "inr", "jpy", "krw", "mxn", "nok", "nzd", "pln", "sek", "sgd", "usd", "zar",
+    "dollars", "euros", "sterling",
+    "percent", "percentage", "pct", "ratio", "share", "rate",
+    "count", "number", "headcount", "fte", "ftes", "employees", "people", "customers", "clients", "users", "accounts", "seats", "contracts", "units", "orders",
+    "days", "hours", "minutes", "months", "years",
+    "kb", "mb", "gb", "tb", "bps", "points", "kwh", "mwh", "kg", "tonnes", "sqm", "sqft"
+  ],
+  "unitSymbols": ["%", "$", "€", "£", "¥"],
+  "periodTokens": [
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+    "month", "monthly", "quarter", "quarterly", "annual", "annually", "year", "yearly", "fy", "ytd", "ltm", "ttm", "date", "period"
+  ],
+  "periodPatterns": ["\\b(?:19|20)\\d{2}\\b", "\\bFY ?\\d{2,4}\\b", "\\b[QH][1-4]\\b", "\\bas (?:of|at)\\b"]
+}

@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 15,
+      "column": 29,
+      "level": "warning",
+      "rule": "term-expected",
+      "requirements": [
+        "R9.1"
+      ],
+      "message": "\"churn\" is used but churn is not defined in this file"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 1
+  }
+}

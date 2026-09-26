@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 0,
+      "column": 0,
+      "level": "warning",
+      "rule": "file-size",
+      "requirements": [
+        "R2.7"
+      ],
+      "message": "File is 104077 bytes, over 100 KB (100000 bytes); split it into nested files"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 1
+  }
+}

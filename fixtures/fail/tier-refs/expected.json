@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md",
+    "2 - Suppliers/VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 20,
+      "column": 54,
+      "level": "error",
+      "rule": "tier-refs",
+      "requirements": [
+        "R10.4"
+      ],
+      "message": "Reference @\"2 - Suppliers/VDR.md\" points to tier 2 material from a tier 1 file"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

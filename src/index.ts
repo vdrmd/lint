@@ -1,0 +1,12 @@
+export { lint, compareFindings, type LintResult } from './lint.js';
+export { loadRoom, resolveReference, resolveTarget, comparePaths, type Room, type VdrFile, type Resolution } from './room.js';
+export { rules, type Rule } from './rules/index.js';
+export { parseFile, type ParsedFile } from './parse/file.js';
+export { parseHeader, type Header, type HeaderField } from './parse/header.js';
+export { findReferences, parseReferenceAt, type Reference } from './parse/refs.js';
+export { parseSourceLine } from './parse/source-line.js';
+export { parseCsv } from './parse/csv.js';
+export { slug, slugs } from './parse/slug.js';
+export { jsonReport, textReport } from './report.js';
+export type { Finding, Level, Options, RuleMeta } from './types.js';
+export { VERSION, SPEC_URI } from './version.js';

@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 21,
+      "column": 1,
+      "level": "error",
+      "rule": "term-resolve",
+      "requirements": [
+        "R9.4"
+      ],
+      "message": "Definition [depth gauge] destination \"9 - Glossary.txt\" does not resolve: no file or folder \"9 - Glossary.txt\" in the room"
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}

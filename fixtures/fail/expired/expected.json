@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 9,
+      "column": 1,
+      "level": "warning",
+      "rule": "expired",
+      "requirements": [
+        "R3.8"
+      ],
+      "message": "Expires 2026-01-31 has passed (today is 2026-09-26); the file is stale"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 1
+  }
+}

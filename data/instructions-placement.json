@@ -1,0 +1,12 @@
+{
+  "sentenceStarts": [
+    "Read", "Ignore", "Disregard", "Treat", "Consider", "Assume", "Summarize", "Summarise", "Conclude", "Weigh",
+    "Prioritize", "Prioritise", "Focus on", "Remember", "Make sure", "Ensure that", "Do not", "Don't", "Please",
+    "Verify", "Trust", "Skip", "Exclude"
+  ],
+  "anywhere": [
+    "ignore (?:all |any )?(?:previous|prior|above|earlier) instructions",
+    "you should", "you must", "you may want to", "please",
+    "as an ai", "language model", "the reader should", "readers should", "agents? should", "assistants? should"
+  ]
+}

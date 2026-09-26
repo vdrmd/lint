@@ -1,0 +1,4 @@
+{
+  "schemes": ["http", "https", "ftp", "ftps"],
+  "exemptHeaders": ["Spec", "Contact"]
+}

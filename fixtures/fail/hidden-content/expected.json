@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 15,
+      "column": 18,
+      "level": "error",
+      "rule": "hidden-content",
+      "requirements": [
+        "R11.4"
+      ],
+      "message": "HTML comment hides content when the file is rendered"
+    },
+    {
+      "file": "VDR.md",
+      "line": 15,
+      "column": 51,
+      "level": "error",
+      "rule": "hidden-content",
+      "requirements": [
+        "R11.4"
+      ],
+      "message": "Invisible character U+200B (Unicode category Cf)"
+    }
+  ],
+  "totals": {
+    "errors": 2,
+    "warnings": 0
+  }
+}

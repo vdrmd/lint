@@ -1,0 +1,4 @@
+{
+  "exempt": ["sic", "sic!", "redacted", "emphasis added", "citation needed", "TBD", "TBC", "TBA", "N/A", "NA", "x", "...", "…"],
+  "acronym": "^(?=(?:[^A-Z]*[A-Z]){2})[A-Z][A-Z0-9&]{1,9}$"
+}

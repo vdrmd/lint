@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "spec": "https://vdrmd.org/v/2026-09-draft",
+  "files": [
+    "VDR.md"
+  ],
+  "findings": [
+    {
+      "file": "VDR.md",
+      "line": 20,
+      "column": 36,
+      "level": "error",
+      "rule": "index-ambiguous",
+      "requirements": [
+        "R6.5"
+      ],
+      "message": "Index reference @2 matches 2 entries: \"2 - Price List.txt\", \"2 - Supplier List.txt\""
+    }
+  ],
+  "totals": {
+    "errors": 1,
+    "warnings": 0
+  }
+}
