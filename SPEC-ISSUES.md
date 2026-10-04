@@ -140,5 +140,5 @@ The wording is not yet in `spec.html`, and the linter cites the current draft's 
 ## 21. Right-to-left marks are allowed
 
 **Decision.** U+200E and U+200F change how text is laid out, visibly, rather than hiding it, and Arabic and Hebrew text can need them.
-**Spec wording.** R11.4: "…invisible characters (any character of Unicode general category Cf, such as U+200B zero width space, other than a byte order mark, which R2.4 already forbids, and the direction marks U+200E and U+200F)…" Appendix C, `hidden-content`: "No HTML comments and no characters of Unicode general category Cf other than U+200E and U+200F."
+**Spec wording.** R11.4: "…invisible characters (any character of Unicode general category Cf, such as U+200B zero width space, other than a byte order mark, which R2.4 already forbids, and the direction marks U+200E and U+200F)…" Appendix C, `hidden-content`: "No HTML comments and no characters of Unicode general category Cf, other than the direction marks U+200E and U+200F."
 **Linter.** Changed.
