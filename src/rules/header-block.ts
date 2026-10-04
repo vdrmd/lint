@@ -9,7 +9,7 @@ const DATES = new Set(['last-modified', 'expires', 'as-of']);
 export const headerBlock: Rule = {
   id: 'header-block',
   level: 'error',
-  requirements: ['R3.1', 'R3.2', 'R3.3', 'R3.4', 'R3.5', 'R3.6', 'R3.7', 'R10.1'],
+  requirements: ['R3.1', 'R3.2', 'R3.4', 'R3.5', 'R3.6', 'R3.7', 'R10.1'],
   heuristic: false,
   description: 'Header block present and well formed, with Spec and Title; no duplicate single-value fields; dates are YYYY-MM-DD; no X- field names; Access-Tier is a positive integer; Content-Language is a BCP 47 tag.',
   check(room) {

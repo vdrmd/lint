@@ -1,9 +1,7 @@
 {
   "version": "0.1.0",
   "spec": "https://vdrmd.org/v/2026-09-draft",
-  "files": [
-    "CIM.md"
-  ],
+  "files": [],
   "findings": [
     {
       "file": "VDR.md",
@@ -12,10 +10,9 @@
       "level": "error",
       "rule": "root-file",
       "requirements": [
-        "R2.1",
-        "R2.12"
+        "R2.1"
       ],
-      "message": "Room has CIM.md but no root VDR.md; CIM.md cannot replace the root file"
+      "message": "Room has no root file: VDR.md is missing from the room root"
     }
   ],
   "totals": {

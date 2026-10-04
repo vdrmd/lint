@@ -14,7 +14,7 @@ npx @vdrmd/lint <path> [options]
 
 `<path>` is a room root folder or a single VDR.md file.
 
-- **Folder:** the folder is the room root. Every `VDR.md`, `CIM.md` and translation (`VDR.de-DE.md`, `CIM.fr.md`, and so on) beneath it is linted.
+- **Folder:** the folder is the room root. Every `VDR.md` and translation (`VDR.de-DE.md`, `VDR.en_GB.md`, and so on) beneath it is linted.
 - **Single file:** the whole room is loaded, because most rules are room-wide, but only that file's findings are reported. The room root comes from `--root`, then from the file's `Canonical` header, then by walking up from the file's folder while the parent folder contains a `VDR.md`.
 
 | Option | Purpose |
@@ -87,12 +87,12 @@ All 35 rules in Appendix C of the specification. Heuristic rules always report w
 <!-- rules:start -->
 | Rule | Level | Heuristic | Checks | Requirements |
 |---|---|---|---|---|
-| `root-file` | error |  | A root file exists; a room with CIM.md also has VDR.md. | R2.1, R2.12 |
-| `file-name` | error |  | File is named VDR.md, CIM.md or a valid locale variant; one per folder per locale. | R2.2, R2.3, R2.14 |
+| `root-file` | error |  | A root file exists. | R2.1 |
+| `file-name` | error |  | File is named VDR.md or a valid locale variant; one per folder per locale. | R2.2, R2.3, R2.14 |
 | `translation` | error |  | A translation declares a Content-Language that matches the locale in its file name. | R2.15 |
 | `encoding` | error |  | UTF-8, no byte order mark. | R2.4 |
 | `file-size` | warning |  | File is 100 KB or smaller. | R2.7 |
-| `header-block` | error |  | Header block present and well formed, with Spec and Title; no duplicate single-value fields; dates are YYYY-MM-DD; no X- field names; Access-Tier is a positive integer; Content-Language is a BCP 47 tag. | R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R3.7, R10.1 |
+| `header-block` | error |  | Header block present and well formed, with Spec and Title; no duplicate single-value fields; dates are YYYY-MM-DD; no X- field names; Access-Tier is a positive integer; Content-Language is a BCP 47 tag. | R3.1, R3.2, R3.4, R3.5, R3.6, R3.7, R10.1 |
 | `spec-uri` | error |  | Spec is a published version URI, written exactly as published. | R12.1 |
 | `header-recommended` | warning |  | Recommended fields present. | R3.4 |
 | `expired` | warning |  | Expires is in the future. | R3.8 |
@@ -121,7 +121,7 @@ All 35 rules in Appendix C of the specification. Heuristic rules always report w
 | `tier-refs` | error |  | No reference or definition points to a file above the referencing file's tier. Checked between VDR.md files from their Access-Tier; for source documents, only where the linter is told their tiers. | R9.7, R10.4 |
 | `instructions-placement` | warning | yes | no instructions, requests or suggestions addressed to the reader in the body. | R11.1, R11.2 |
 | `instructions-scope` | warning | yes | Instructions field addresses only how to consume the material. | R11.3 |
-| `hidden-content` | error |  | No HTML comments and no characters of Unicode general category Cf. | R11.4 |
+| `hidden-content` | error |  | No HTML comments and no characters of Unicode general category Cf, other than the direction marks U+200E and U+200F. | R11.4 |
 <!-- rules:end -->
 
 R11.5 and R11.7 cannot be checked by software and are not attempted.

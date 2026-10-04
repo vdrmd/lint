@@ -43,8 +43,8 @@ export function parseReferenceAt(text: string, at: number): { ref: Reference; en
     }
     fileName = text.slice(end + 2, close);
     const raw = text.slice(at, close + 1);
-    if (fileName === '' || /[/\u0000-\u001f\u007f]/.test(fileName)) {
-      return { ref: { kind: 'malformed', raw, message: `Index reference ${raw} must give a file name without /` }, end: close + 1 };
+    if (fileName === '' || /[/#\u0000-\u001f\u007f]/.test(fileName)) {
+      return { ref: { kind: 'malformed', raw, message: `Index reference ${raw} must give a file name without / or #` }, end: close + 1 };
     }
     end = close + 1;
   }
@@ -58,15 +58,15 @@ export interface FoundReference {
 }
 
 /**
- * Every reference in a run of text. `before` is the character preceding the
- * text in the source, if any, for the boundary rule.
+ * Every reference in a run of text. `boundary(i)` says whether the @ at `i`
+ * passes the R6.1 boundary rule; by default the preceding character in the
+ * text is checked.
  */
-export function findReferences(text: string, before?: string): FoundReference[] {
+export function findReferences(text: string, boundary: (i: number) => boolean = i => isBoundary(text[i - 1])): FoundReference[] {
   const found: FoundReference[] = [];
   let i = text.indexOf('@');
   while (i !== -1) {
-    const prev = i === 0 ? before : text[i - 1];
-    const parsed = isBoundary(prev) ? parseReferenceAt(text, i) : null;
+    const parsed = boundary(i) ? parseReferenceAt(text, i) : null;
     if (parsed) {
       found.push({ ref: parsed.ref, offset: i });
       i = text.indexOf('@', parsed.end);
@@ -94,7 +94,12 @@ function restOfLine(text: string, at: number): string {
 function checkPath(target: string): string | null {
   if (target === '') return 'is empty';
   if (/[\u0000-\u001f\u007f]/.test(target)) return 'contains a control character';
-  const body = target.startsWith('/') ? target.slice(1) : target;
+  // `#` is not a file-name character: it always starts the anchor.
+  const [path, ...anchors] = target.split('#');
+  if (anchors.length > 1) return 'has more than one #';
+  if (anchors.length === 1 && anchors[0] === '') return 'has an empty anchor';
+  if (path === '') return 'has no path before the #';
+  const body = path.startsWith('/') ? path.slice(1) : path;
   if (body.split('/').some(s => s === '')) return 'has an empty path segment';
   return null;
 }

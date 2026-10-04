@@ -1,14 +1,13 @@
 // File and folder name grammar from Appendix A.
 
 /** `file-name-vdr`, with the exact case R2.3 requires. */
-const VDR_NAME = /^(VDR|CIM)(?:\.([A-Za-z]{1,8}(?:[-_][A-Za-z0-9]{1,8})*))?\.md$/;
-/** Anything that looks like it was meant to be a VDR.md or CIM.md file. */
-const VDR_LIKE = /^(vdr|cim)(\..+)?\.md$/i;
+const VDR_NAME = /^VDR(?:\.([A-Za-z]{1,8}(?:[-_][A-Za-z0-9]{1,8})*))?\.md$/;
+/** Anything that looks like it was meant to be a VDR.md file. */
+const VDR_LIKE = /^vdr(\..+)?\.md$/i;
 /** R6.5: the index at the very start of a name, followed by a space. */
 const INDEX_PREFIX = /^(\d+(?:\.\d+)*) /;
 
 export interface VdrName {
-  base: 'VDR' | 'CIM';
   /** The locale suffix as written, or null. */
   locale: string | null;
 }
@@ -16,7 +15,7 @@ export interface VdrName {
 export function parseVdrName(name: string): VdrName | null {
   const m = VDR_NAME.exec(name);
   if (!m) return null;
-  return { base: m[1] as 'VDR' | 'CIM', locale: m[2] ?? null };
+  return { locale: m[1] ?? null };
 }
 
 export function isVdrLike(name: string): boolean {

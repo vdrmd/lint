@@ -1,25 +1,25 @@
 # Decisions
 
-Choices made where the specification (`2026-09-draft`) or the implementation brief left room. Each one is the simplest deterministic behavior that fits the text. Where the specification itself looks wrong or unclear, the matching entry in [SPEC-ISSUES.md](SPEC-ISSUES.md) is linked.
+Choices made where the specification (`2026-09-draft`) or the implementation brief left room. Where an entry links to [SPEC-ISSUES.md](SPEC-ISSUES.md), the behavior follows the resolution settled there, which is waiting to be written into the specification. The other entries are the simplest deterministic behavior that fits the text.
 
 ## Room model
 
-1. **Root-scope files.** Every VDR-family file in the room root (VDR.md, CIM.md, and translations of either) follows the root-file rules: `h1-form` (its H1 is the legal name and appears in its Title), `root-sections` and `nested-listed`. R2.11 says this for CIM.md. Translations get the same treatment because they cover the same scope (R2.15). See SPEC-ISSUES 1 and 2.
+1. **Root-scope files.** The root VDR.md and its translations in the room root follow the root-file rules: `h1-form` (the H1 is the legal name and appears in the Title), `root-sections` and `nested-listed`. Translations get this treatment because they cover the same scope (R2.15). See SPEC-ISSUES 2.
 2. **Legal name** is the text of the root VDR.md's first level-1 heading, without Markdown syntax. If the root file or its H1 is missing, rules that compare against the legal name (`h1-form`, `context`) are skipped rather than stacking findings on top of `root-file` or `single-h1`.
 3. **Nested files that must be listed** (`nested-listed`) are nested files named exactly `VDR.md`, with a valid Access-Tier at or below the listing file's tier. Translations sit beside the file they translate, so they are not listed separately. A file counts as listed when a path or index reference in the `## Contents` section resolves to it. The section runs from `## Contents` to the next level-1 or level-2 heading. An anchor on the reference is fine. A reference to the file's folder does not count. See SPEC-ISSUES 14.
 4. **Reserved section names** (`Contents`, `Changelog`, `Restricted material`) are matched exactly and in English, in translations too. See SPEC-ISSUES 2.
-5. **Misnamed files.** Names that look like VDR.md or CIM.md but do not match `file-name-vdr` with exact case (`vdr.md`, `Vdr.md`, `VDR.MD`) are reported by `file-name` only. They are not VDR.md files (R2.3), so no other rule lints them. See SPEC-ISSUES 9.
-6. **CIM.md outside the root** is a `file-name` error. It still matches `file-name-vdr`, so it is linted as a nested file.
-7. **One file per folder per locale** (R2.2). A suffixed file's locale is its suffix. An unsuffixed file's locale is its Content-Language, or en-US when that field is absent. Locales compare case-insensitively, with `_` treated as `-`. VDR and CIM files are counted separately. See SPEC-ISSUES 5.
+5. **Misnamed files.** Names that look like VDR.md but do not match `file-name-vdr` with exact case (`vdr.md`, `Vdr.md`, `VDR.MD`) are reported by `file-name` only. They are not VDR.md files (R2.3), so no other rule lints them. See SPEC-ISSUES 9.
+6. **CIM.md is not part of the format.** It is an ordinary source document wherever it appears. The CIM companion (R2.10 to R2.12) is to be removed from the specification. See SPEC-ISSUES 1.
+7. **One file per folder per locale** (R2.2). A suffixed file's locale is its suffix. An unsuffixed file's locale is its Content-Language, or en-US when that field is absent. Locales compare case-insensitively, with `_` treated as `-`. See SPEC-ISSUES 5.
 8. **Scanning** skips dot-files and dot-folders, which are operating-system clutter such as `.DS_Store`. It also skips symbolic links, because following them could leave the room (R6.3). Names are compared exactly as the file system reports them.
 
 ## Encoding and header
 
 9. A **byte order mark** is removed before parsing, so only `encoding` reports it; `hidden-content` never sees it. **Invalid UTF-8** is decoded with replacement characters, and the file is still linted.
-10. **Header syntax** follows Appendix A literally. A delimiter line must be exactly `---` with no trailing spaces. Continuation lines are indented with spaces; a tab-indented line is not a continuation. A blank line inside the block is an error. A continuation is trimmed and joined with a single space. A final line break ends the last line; it does not create an empty one.
+10. **Header syntax** follows Appendix A. A delimiter line is `---`, optionally followed by trailing whitespace (SPEC-ISSUES 18). The blank line after the block may contain whitespace. Trailing whitespace is not part of a value (SPEC-ISSUES 17). Continuation lines are indented with spaces; a tab-indented line is not a continuation. A blank line inside the block is an error. A continuation is trimmed and joined with a single space. A final line break ends the last line; it does not create an empty one.
 11. **Access-Tier** must be written canonically: `^[1-9][0-9]*$`, so `01` is rejected. When it is invalid, the file's tier counts as unknown and tier comparisons skip it.
 12. **An empty Spec or Title** counts as missing (R3.4).
-13. **R3.3** (Hyphenated-Title-Case field names) is a SHOULD, and `header-block` is an error-level rule, so field-name casing is not checked. See SPEC-ISSUES 20.
+13. **R3.3** (Hyphenated-Title-Case field names) is not checked, and `header-block` no longer cites it. See SPEC-ISSUES 20.
 14. **Content-Language** that is not a well-formed BCP 47 tag is a `header-block` error. A well-formed tag that disagrees with a translation's file-name locale is a `translation` error. The check is syntax only; there is no registry lookup.
 15. **References in the header.** Every header field value is scanned for references, since Governed-By may contain one. They count for `refs-resolve` and `tier-refs`. They do not count toward `nested-context` or Contents.
 16. **Spec URI** is compared under R12.4 against a list bundled in `src/version.ts`, which today holds only `https://vdrmd.org/v/2026-09-draft`. It is never fetched.
@@ -28,19 +28,19 @@ Choices made where the specification (`2026-09-draft`) or the implementation bri
 
 ## References
 
-19. **Where references are read.** Only from CommonMark text nodes (R6.1): never from code spans, code blocks, HTML or link destinations. The boundary character is the preceding character of the node's text. For the first character of a node, it is the preceding source character, so `**Finances**@1` is not a reference. A backslash-escaped `\@1` is still a reference, because escapes are not code. See SPEC-ISSUES 13.
-20. **`#` in a path** is a legal file-name character (`pchar`). The whole quoted string is tried as a path first. Only if nothing exists there is it split at the last `#` into a path and an anchor. See SPEC-ISSUES 7.
+19. **Where references are read.** Only from CommonMark text nodes (R6.1): never from code spans, code blocks, HTML or link destinations. The boundary is checked in the Markdown source: the character before the `@` in the file must be whitespace or `(`, or the `@` must start a line. So `**Finances**@1`, `*@1*` and the escaped `\@1` are not references. See SPEC-ISSUES 13.
+20. **`#` always starts an anchor.** It is not a file-name character, so `@"a#b"` is file `a` with anchor `b`. A second `#`, an empty anchor, or a `#` with no path before it make the reference malformed. An index reference's file name may not contain `#`. A file whose name contains `#` cannot be referenced. See SPEC-ISSUES 7.
 21. **Path grammar.** Empty segments (`a//b`, a trailing `/`, a bare `/`) and unterminated quotes make a reference malformed. Malformed references are `refs-resolve` errors. A folder is referenced without a trailing slash.
 22. **Index reference with a file name** (`@4.2 "name"`). The file name narrows the candidates, and the reference is ambiguous only if more than one entry has both that index and that name. See SPEC-ISSUES 6.
-23. **Anchors** are allowed only on references to VDR-family files. They must equal a heading slug of the target, computed by the Appendix A algorithm: lowercase with `String.prototype.toLowerCase`, keep `\p{L}`, ASCII digits, spaces and hyphens, no Unicode normalization, and number duplicates `-1`, `-2`. See SPEC-ISSUES 10.
+23. **Anchors** are allowed only on references to VDR.md files (R6.7); a source document is pointed into with a locator instead (R6.8). An anchor must equal a heading slug of the target. The slug algorithm normalizes to NFC, lowercases with `String.prototype.toLowerCase`, reads line breaks as spaces, and keeps `\p{L}`, ASCII digits, spaces and hyphens. Duplicates are numbered `-1`, `-2`. The anchor is NFC-normalized before comparison. See SPEC-ISSUES 10.
 
 ## Sources and figures
 
-24. **Source lines.** A source line is a paragraph whose rendered text begins with `Source:`. Soft line breaks inside it are read as a single space. A locator runs to the next `;` outside double quotes, and `; ` separates sources. A source that is a folder is allowed; a source that resolves to a VDR-like file is an R7.4 error. An unresolved source is reported by `refs-resolve` only. See SPEC-ISSUES 8 and 12.
+24. **Source lines.** A source line is a paragraph whose rendered text begins with `Source:`. Soft line breaks inside it are read as a single space. A locator never contains `;`, even inside quotes, so the first `;` always ends it, and `; ` separates sources. A source that is a folder is allowed; a source that resolves to a VDR-like file is an R7.4 error. An unresolved source is reported by `refs-resolve` only. See SPEC-ISSUES 8 and 12.
 25. **Figure headings.** A figure is any heading whose text starts with `Figure` followed by a digit or `:`. So `### Figures` or `### Figure legend` are ordinary headings, but `### Figure: x` is a malformed figure.
-26. **R8.3 is strict.** The source line must be on the line immediately after the figure heading, with no blank line between them. The fenced block may follow after blank lines. See SPEC-ISSUES 11.
+26. **R8.3.** The first block after the figure heading must be its source line; blank lines between them are allowed. See SPEC-ISSUES 11.
 27. **Figure blocks.** The info string must be exactly `yaml`, `json` or `csv`, with no extra words, so `yml` is rejected. A second code block directly after the first is an error. Indented code blocks do not count. YAML is parsed by `yaml` in strict mode with unique keys and a single document. JSON parse errors get a fixed message, because Node's wording changes between versions and output must be stable. CSV uses the strict RFC 4180 reader in `src/parse/csv.ts`, which accepts LF as well as CRLF.
-28. **Figure ids and translations.** Figure ids are unique across the room, except that files in the same folder with the same base name (a file and its translations) may repeat each other's ids. See SPEC-ISSUES 3.
+28. **Figure ids and translations.** Figure ids are unique across the room, except that VDR.md files in the same folder (a file and its translations) may repeat each other's ids. See SPEC-ISSUES 3.
 
 ## Terms
 
@@ -57,7 +57,7 @@ Choices made where the specification (`2026-09-draft`) or the implementation bri
 33. **`heading-levels`** starts from level 1, so a file that opens with `##` is left to `single-h1`. After a skip, the new level becomes the reference point, so one skip produces one finding.
 34. **`single-h1`.** The H1 must be the first block of the body. A link reference definition or an HTML block before it also fails the rule.
 35. **`context`.** The context runs from the H1 to the next level-1 or level-2 heading, or to the end of the file. Whitespace is collapsed on both sides before the substring check.
-36. **`nested-context`.** The reference must resolve to the root VDR.md or to a root translation of it. A reference to CIM.md does not count.
+36. **`nested-context`.** The reference must resolve to the root VDR.md or to a root translation of it.
 
 ## Heuristics
 
@@ -85,3 +85,7 @@ Every heuristic reports warnings (§13). Word lists live in `data/<rule-id>.json
 
 51. **Fixture layout.** Each `fixtures/fail/<rule>/` and `fixtures/pass/<rule>/` folder is itself the room, following the brief. The `expected.json` snapshot therefore sits inside the room as an unreferenced source document, which no rule inspects.
 52. **Build output** (`build/`) is not committed. `npm install` runs `prepare`, which builds, and `npx .` then works from the repo root.
+
+## Hidden content
+
+53. **`hidden-content`** reports HTML comments and every Unicode Cf character except the direction marks U+200E and U+200F, which right-to-left text may need. See SPEC-ISSUES 21.

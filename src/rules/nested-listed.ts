@@ -11,7 +11,7 @@ export const nestedListed: Rule = {
   check(room) {
     const out: RawFinding[] = [];
     // Translations sit beside the file they translate, so only VDR.md itself must be listed.
-    const nested = room.files.filter(f => !f.rootScope && f.base === 'VDR' && f.locale === null && f.tier !== null);
+    const nested = room.files.filter(f => !f.rootScope && f.locale === null && f.tier !== null);
     for (const f of room.files) {
       if (!f.rootScope || f.tier === null) continue;
       const range = sectionRange(f, 'Contents');

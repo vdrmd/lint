@@ -43,7 +43,7 @@ export function parseHeader(text: string): Header {
   const issues: HeaderIssue[] = [];
   const fields: HeaderField[] = [];
 
-  if (lines[0] !== '---') {
+  if (lines[0]?.trimEnd() !== '---') {
     issues.push({ line: 1, column: 1, message: 'File does not open with a header block: the first line must be ---', requirements: ['R3.1'] });
     return { present: false, fields, issues, bodyStartLine: 0 };
   }
@@ -52,7 +52,7 @@ export function parseHeader(text: string): Header {
   let close = -1;
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i];
-    if (line === '---') {
+    if (line.trimEnd() === '---') {
       close = i;
       break;
     }
@@ -91,7 +91,7 @@ export function parseHeader(text: string): Header {
   if (fields.length === 0) {
     issues.push({ line: 1, column: 1, message: 'Header block contains no fields', requirements: ['R3.4'] });
   }
-  if (close + 1 >= lines.length || lines[close + 1] !== '') {
+  if (close + 1 >= lines.length || lines[close + 1].trim() !== '') {
     issues.push({ line: close + 1, column: 1, message: 'Header block must be followed by a blank line', requirements: ['R3.1'] });
   }
   return { present: true, fields, issues, bodyStartLine: close + 1 };

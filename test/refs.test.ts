@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findReferences, parseReferenceAt } from '../src/parse/refs.js';
+import { parseFile } from '../src/parse/file.js';
 
-const raws = (text: string, before?: string) => findReferences(text, before).map(f => f.ref.raw);
+const raws = (text: string) => findReferences(text).map(f => f.ref.raw);
+const bodyRefs = (body: string) => parseFile(new TextEncoder().encode(`---\nSpec: x\n---\n\n${body}\n`)).refs.map(r => r.ref.raw);
 
 test('path and index references', () => {
   assert.deepEqual(raws('See @"1 - Finances/VDR.md" and @4.2.'), ['@"1 - Finances/VDR.md"', '@4.2']);
@@ -15,9 +17,15 @@ test('boundary: start of text, whitespace or ( only', () => {
   assert.deepEqual(raws('name@4.2'), []);
   assert.deepEqual(raws('(@4.2)'), ['@4.2']);
   assert.deepEqual(raws('a\n@0'), ['@0']);
-  assert.deepEqual(raws('@0', 'x'), []);
-  assert.deepEqual(raws('@0', ' '), ['@0']);
-  assert.deepEqual(raws('@0', undefined), ['@0']);
+  assert.deepEqual(raws('@0'), ['@0']);
+});
+
+test('the boundary is checked in the Markdown source', () => {
+  assert.deepEqual(bodyRefs('**Finances**@1'), []);
+  assert.deepEqual(bodyRefs('*@1*'), []);
+  assert.deepEqual(bodyRefs('\\@1 is escaped'), []);
+  assert.deepEqual(bodyRefs('See **Finances** @1 and (@2).'), ['@1', '@2']);
+  assert.deepEqual(bodyRefs('- item\n  @"a b.md"'), ['@"a b.md"']);
 });
 
 test('an @ that cannot start a reference is text', () => {
@@ -37,6 +45,11 @@ test('malformed references are reported, not dropped', () => {
   assert.deepEqual(kinds('@"a/"'), ['malformed']);
   assert.deepEqual(kinds('@4.2 "a/b.pdf"'), ['malformed']);
   assert.deepEqual(kinds('@4.2 "unclosed'), ['malformed']);
+  assert.deepEqual(kinds('@"a#b#c"'), ['malformed']);
+  assert.deepEqual(kinds('@"a#"'), ['malformed']);
+  assert.deepEqual(kinds('@"#top"'), ['malformed']);
+  assert.deepEqual(kinds('@4.2 "a#b.pdf"'), ['malformed']);
+  assert.deepEqual(kinds('@"VDR.md#risks"'), ['path']);
 });
 
 test('a quoted path does not run across lines', () => {

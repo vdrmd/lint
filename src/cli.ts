@@ -108,7 +108,7 @@ function main(argv: string[]): number {
   if (statSync(target).isDirectory()) {
     rootAbs = values.root ? resolve(values.root) : target;
   } else {
-    if (!parseVdrName(basename(target))) throw new UsageError(`${positionals[0]} is not a VDR.md, CIM.md or translation file`);
+    if (!parseVdrName(basename(target))) throw new UsageError(`${positionals[0]} is not a VDR.md or translation file`);
     rootAbs = findRoot(target, values.root);
     only = relative(rootAbs, target).split(sep).join('/');
     if (only.startsWith('../') || only === '..') throw new UsageError(`${positionals[0]} is not inside the room root ${rootAbs}`);

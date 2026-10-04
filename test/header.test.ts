@@ -23,6 +23,10 @@ test('does not coerce values the way YAML would', () => {
   assert.equal(h.fields[1].value, 'a: b');
 });
 
+test('delimiter lines may carry trailing whitespace', () => {
+  assert.deepEqual(parseHeader('--- \nSpec: x\n---  \n \n# T\n').issues, []);
+});
+
 test('reports a missing opening line', () => {
   const h = parseHeader('# T\n');
   assert.equal(h.present, false);

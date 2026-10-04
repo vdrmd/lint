@@ -1,10 +1,13 @@
-// Heading slugs, Appendix A: lowercase; drop every character that is not a
-// Unicode letter, a digit, a space or a hyphen; spaces become hyphens; runs
-// of hyphens collapse. Repeats get -1, -2 and so on.
+// Heading slugs, Appendix A: NFC-normalize; lowercase, independent of locale;
+// line breaks count as spaces; drop every character that is not a Unicode
+// letter, an ASCII digit, a space or a hyphen; spaces become hyphens; runs of
+// hyphens collapse. Repeats get -1, -2 and so on.
 
 export function slug(text: string): string {
   return text
+    .normalize('NFC')
     .toLowerCase()
+    .replace(/\r?\n/g, ' ')
     .replace(/[^\p{L}0-9 -]/gu, '')
     .replace(/ /g, '-')
     .replace(/-{2,}/g, '-');

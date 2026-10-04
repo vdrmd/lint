@@ -14,6 +14,11 @@ test('drops punctuation, keeps letters and digits, collapses hyphens', () => {
   assert.equal(slug('日本語 見出し'), '日本語-見出し');
 });
 
+test('NFC first, and line breaks count as spaces', () => {
+  assert.equal(slug('U\u0308bersicht'), 'übersicht');
+  assert.equal(slug('Multi\nline'), 'multi-line');
+});
+
 test('numbers repeated slugs', () => {
   assert.deepEqual(slugs(['Risks', 'Risks', 'risks', 'Other']), ['risks', 'risks-1', 'risks-2', 'other']);
 });

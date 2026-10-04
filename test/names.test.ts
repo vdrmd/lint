@@ -13,9 +13,10 @@ test('index numbers need a space after them (R6.5)', () => {
 });
 
 test('file-name-vdr', () => {
-  assert.deepEqual(parseVdrName('VDR.md'), { base: 'VDR', locale: null });
-  assert.deepEqual(parseVdrName('CIM.fr.md'), { base: 'CIM', locale: 'fr' });
-  assert.deepEqual(parseVdrName('VDR.en_US.md'), { base: 'VDR', locale: 'en_US' });
+  assert.deepEqual(parseVdrName('VDR.md'), { locale: null });
+  assert.deepEqual(parseVdrName('VDR.fr.md'), { locale: 'fr' });
+  assert.deepEqual(parseVdrName('VDR.en_US.md'), { locale: 'en_US' });
+  assert.equal(parseVdrName('CIM.md'), null);
   assert.equal(parseVdrName('vdr.md'), null);
   assert.equal(parseVdrName('VDR.MD'), null);
   assert.equal(parseVdrName('README.md'), null);

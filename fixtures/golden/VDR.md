@@ -32,8 +32,6 @@ is bidders admitted to the second round.
 
 - **Confidential information memorandum**: the CIM this file accompanies.
   @0
-- **CIM companion**: the same scope as the CIM, in VDR.md form.
-  @"CIM.md"
 - **Finances**: revenue, [ARR], retention and margins, FY2023 to FY2025.
   @"1 - Finances/VDR.md"
 - **Product & Technology**: the RidgeTrack platform, its architecture and

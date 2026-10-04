@@ -11,9 +11,8 @@ export interface VdrFile extends ParsedFile {
   /** Containing folder, '' for the room root. */
   dir: string;
   name: string;
-  base: 'VDR' | 'CIM';
   locale: string | null;
-  /** In the room root: the root file, CIM.md, or a translation of either. These follow root-file rules. */
+  /** In the room root: the root file or a translation of it. These follow root-file rules. */
   rootScope: boolean;
   /** Access-Tier; 1 when absent, null when present but invalid. */
   tier: number | null;
@@ -31,7 +30,7 @@ export interface Room {
   /** Every file matching `file-name-vdr`, in path order. */
   files: VdrFile[];
   byPath: Map<string, VdrFile>;
-  /** Files whose names look like VDR.md or CIM.md but are not valid (wrong case, bad locale). */
+  /** Files whose names look like VDR.md but are not valid (wrong case, bad locale). */
   misnamed: Entry[];
   /** The VDR.md in the room root, if any. */
   rootFile: VdrFile | null;
@@ -78,7 +77,6 @@ export function loadRoom(rootAbs: string): Room {
       path: entry.path,
       dir: entry.parent,
       name: entry.name,
-      base: vdr.base,
       locale: vdr.locale,
       rootScope: entry.parent === '',
       tier,
@@ -107,29 +105,24 @@ export function walkPath(room: Room, fromDir: string, path: string): { entry: En
   return { entry: room.scan.entries.get(rel) ?? null, outside: false, path: rel };
 }
 
-/**
- * Resolves a path that may end with #anchor. The whole string is tried as a
- * path first, because `#` is a legal file-name character.
- */
+/** Resolves a path that may end with #anchor. `#` always starts the anchor. */
 export function resolveTarget(room: Room, fromDir: string, target: string, what: string): Resolution {
-  const whole = walkPath(room, fromDir, target);
-  if (whole.outside) return { ok: false, kind: 'outside', message: `${what} resolves outside the room root` };
-  if (whole.entry) return { ok: true, entry: whole.entry, anchor: null };
-  const hash = target.lastIndexOf('#');
-  if (hash > 0) {
-    const anchor = target.slice(hash + 1);
-    const part = walkPath(room, fromDir, target.slice(0, hash));
-    if (part.outside) return { ok: false, kind: 'outside', message: `${what} resolves outside the room root` };
-    if (part.entry) {
-      const vdr = room.byPath.get(part.entry.path);
-      if (!vdr) return { ok: false, kind: 'anchor', message: `${what} has an anchor, but anchors are only allowed on references to VDR.md files` };
-      if (!vdr.headings.some(h => h.slug === anchor)) {
-        return { ok: false, kind: 'anchor', message: `${what}: no heading in ${vdr.path} has the slug "${anchor}"` };
-      }
-      return { ok: true, entry: part.entry, anchor };
-    }
+  const hash = target.indexOf('#');
+  const path = hash === -1 ? target : target.slice(0, hash);
+  const anchor = hash === -1 ? null : target.slice(hash + 1);
+  if (path === '' || anchor === '' || anchor?.includes('#')) {
+    return { ok: false, kind: 'malformed', message: `${what} is not a path with an optional #anchor` };
   }
-  return { ok: false, kind: 'missing', message: `${what} does not resolve: no file or folder "${whole.path}" in the room` };
+  const w = walkPath(room, fromDir, path);
+  if (w.outside) return { ok: false, kind: 'outside', message: `${what} resolves outside the room root` };
+  if (!w.entry) return { ok: false, kind: 'missing', message: `${what} does not resolve: no file or folder "${w.path}" in the room` };
+  if (anchor === null) return { ok: true, entry: w.entry, anchor: null };
+  const vdr = room.byPath.get(w.entry.path);
+  if (!vdr) return { ok: false, kind: 'anchor', message: `${what} has an anchor, but anchors are only allowed on references to VDR.md files` };
+  if (!vdr.headings.some(h => h.slug === anchor.normalize('NFC'))) {
+    return { ok: false, kind: 'anchor', message: `${what}: no heading in ${vdr.path} has the slug "${anchor}"` };
+  }
+  return { ok: true, entry: w.entry, anchor };
 }
 
 export function resolveReference(room: Room, file: VdrFile, ref: Reference): Resolution {
@@ -170,5 +163,5 @@ export function sectionRange(file: VdrFile, title: string): { start: number; end
 
 export function isRootVdr(room: Room, entry: Entry): boolean {
   const f = room.byPath.get(entry.path);
-  return !!f && f.rootScope && f.base === 'VDR';
+  return !!f && f.rootScope;
 }

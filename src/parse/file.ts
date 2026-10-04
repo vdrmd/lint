@@ -4,7 +4,7 @@
 import type { Code, Definition as MdDefinition, Heading as MdHeading, Nodes, Paragraph, Parents, Root } from 'mdast';
 import { parseHeader, splitLines, type Header } from './header.js';
 import { lineStarts, parseMarkdown, plainText, positionAt, squash, visit } from './markdown.js';
-import { findReferences, type Reference } from './refs.js';
+import { findReferences, isBoundary, type Reference } from './refs.js';
 import { slugs } from './slug.js';
 import { parseSourceLine, SOURCE_PREFIX, type SourceLine } from './source-line.js';
 import { parseFigureData, type FigureData } from './figure-data.js';
@@ -168,9 +168,11 @@ function toDefinition(node: MdDefinition, parent: Parents | null): Definition {
 }
 
 /**
- * References in one text node. The node's value can differ from its source
- * (escapes, entities, stripped indentation), so each reference is located in
- * the source slice to report an exact position.
+ * References in one text node. The R6.1 boundary is checked in the source,
+ * so emphasis markers and backslash escapes are not boundaries. The node's
+ * value can differ from its source (escapes,
+ * entities, stripped indentation), so each @ in the value is matched to the
+ * @ in the same order in the source.
  */
 function textRefs(
   value: string,
@@ -179,23 +181,18 @@ function textRefs(
   body: string,
   pos: (o: number) => { line: number; column: number },
 ): RefOccurrence[] {
-  const found = findReferences(value, start > 0 ? body[start - 1] : undefined);
-  if (found.length === 0) return [];
+  if (!value.includes('@')) return [];
   const slice = body.slice(start, end);
+  const ats = (s: string) => [...s.matchAll(/@/g)].map(m => m.index!);
+  const valueAts = ats(value);
+  const sliceAts = ats(slice);
   const exact = slice === value;
-  let cursor = 0;
-  return found.map(f => {
-    let offset = start;
-    if (exact) offset = start + f.offset;
-    else {
-      const i = slice.indexOf(f.ref.raw, cursor);
-      if (i !== -1) {
-        offset = start + i;
-        cursor = i + f.ref.raw.length;
-      }
-    }
-    return { ref: f.ref, ...pos(offset), field: null };
-  });
+  const mapped = exact || valueAts.length === sliceAts.length;
+  const source = (i: number) => start + (exact ? i : mapped ? sliceAts[valueAts.indexOf(i)] : 0);
+  const found = findReferences(value, i =>
+    mapped ? isBoundary(source(i) > 0 ? body[source(i) - 1] : undefined) : isBoundary(i === 0 ? body[start - 1] : value[i - 1]),
+  );
+  return found.map(f => ({ ref: f.ref, ...pos(source(f.offset)), field: null }));
 }
 
 function headerRefs(header: Header, lines: string[]): RefOccurrence[] {
@@ -259,9 +256,6 @@ function findFigures(tree: Root, headings: Heading[], sourceLines: SourceLineOcc
     if (!src) {
       at(heading.line, heading.column, 'Figure heading is not followed by a source line', ['R8.3']);
       return;
-    }
-    if (src.line !== heading.line + 1) {
-      at(src.line, src.column, 'The source line must be on the line immediately after the figure heading', ['R8.3']);
     }
     fig.sourceLine = src;
     const block = siblings[i + 2];

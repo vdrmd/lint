@@ -25,7 +25,7 @@ const dirs = (p: string) => readdirSync(p, { withFileTypes: true }).filter(d => 
 test('the golden room is clean', () => {
   const { status, out } = json(`${FIX}/golden`, ...TODAY);
   assert.deepEqual(out.findings, []);
-  assert.equal(out.files.length, 8);
+  assert.equal(out.files.length, 7);
   assert.equal(status, 0);
 });
 
@@ -34,7 +34,6 @@ test('the golden room exercises the features it must', () => {
   const raw = (p: string) => readFileSync(`${FIX}/golden/${p}`, 'utf8');
   assert.ok(room.files.some(f => raw(f.path).includes('\r\n')), 'a CRLF file');
   assert.ok(room.files.some(f => !raw(f.path).includes('\r\n')), 'an LF file');
-  assert.ok(room.byPath.has('CIM.md'));
   assert.ok(room.files.some(f => f.path.split('/').length === 3), 'a nested file two levels deep');
   assert.ok(room.files.some(f => f.tier! > room.rootFile!.tier!), 'a nested file above the root tier');
   assert.ok(room.files.filter(f => f.locale).length >= 2, 'translations');

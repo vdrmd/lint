@@ -12,7 +12,7 @@ export const figureIds: Rule = {
     const seen = new Map<string, Array<{ path: string; doc: string; line: number }>>();
     for (const f of room.files) {
       // A translation repeats the figures of the file it translates.
-      const doc = `${f.dir}\u0000${f.base}`;
+      const doc = f.dir;
       for (const fig of f.figures) {
         if (fig.id === null) continue;
         const earlier = seen.get(fig.id) ?? [];

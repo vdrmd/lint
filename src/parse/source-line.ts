@@ -11,10 +11,7 @@ export type SourceLine = { ok: true; sources: Source[] } | { ok: false; message:
 
 export const SOURCE_PREFIX = 'Source:';
 
-/**
- * Parses the text of a source line paragraph. A locator runs to the next `;`
- * outside double quotes, which is taken as the separator between sources.
- */
+/** Parses the text of a source line paragraph. A locator runs to the next `;`, which always separates sources. */
 export function parseSourceLine(text: string): SourceLine {
   const sources: Source[] = [];
   const fail = (message: string): SourceLine => ({ ok: false, message, sources });
@@ -31,11 +28,7 @@ export function parseSourceLine(text: string): SourceLine {
     let locator: string | null = null;
     if (text[pos] === ' ') {
       const start = pos + 1;
-      let inQuote = false;
-      while (pos < text.length && (inQuote || text[pos] !== ';')) {
-        if (text[pos] === '"') inQuote = !inQuote;
-        pos++;
-      }
+      while (pos < text.length && text[pos] !== ';') pos++;
       locator = text.slice(start, pos).trimEnd();
       if (locator === '') return fail(`reference ${parsed.ref.raw} is followed by an empty locator`);
     }
