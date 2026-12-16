@@ -24,7 +24,7 @@ Options:
   -h, --help           Show this help
   -v, --version        Show the version
 
-Exit codes: 0 no errors, 1 errors found, 2 usage error or no room root found.
+Exit codes: 0 no errors, 1 errors found, 2 usage error, no room root found, or the room could not be read.
 @vdrmd/lint is in beta; general availability is coming soon.
 `;
 
@@ -139,6 +139,9 @@ try {
     process.stderr.write(`vdrmd-lint: ${(e as Error).message}\n\n${USAGE}`);
     process.exitCode = 2;
   } else {
-    throw e;
+    // Exit 1 means the room has errors, so a failure of the linter itself must not use it.
+    const { code, message, stack } = e as NodeJS.ErrnoException;
+    process.stderr.write(`vdrmd-lint: ${code ? message : `internal error: ${stack}`}\n`);
+    process.exitCode = 2;
   }
 }

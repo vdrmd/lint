@@ -1,8 +1,8 @@
 # Specification issues
 
-Places where the VDR.md specification (`https://vdrmd.org/v/2026-09-draft`) was wrong or ambiguous, found while building the linter. **All 21 are resolved.** Each entry gives the decision and the wording to carry into the specification. The linter already follows every decision; "Linter" says whether that needed a change.
+Places where the VDR.md specification (`https://vdrmd.org/v/2026-09-draft`) was wrong or ambiguous, found while building the linter. **All 21 are resolved**, and the specification was updated on 2026-12-16. Each entry gives the decision and the wording. The linter already follows every decision; "Linter" says whether that needed a change.
 
-The wording is not yet in `spec.html`, and the linter cites the current draft's requirement numbers until it is. Removing CIM.md (issue 1) will renumber section 2, and the linter's requirement citations should be updated to match.
+Requirement numbers did not change. R2.11 and R2.12 were removed with CIM.md (issue 1), and their numbers are not reused.
 
 | # | Topic | Decision | Linter |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Decisions
 
-Choices made where the specification (`2026-09-draft`) or the implementation brief left room. Where an entry links to [SPEC-ISSUES.md](SPEC-ISSUES.md), the behavior follows the resolution settled there, which is waiting to be written into the specification. The other entries are the simplest deterministic behavior that fits the text.
+Choices made where the specification (`2026-09-draft`) left room. Where an entry links to [SPEC-ISSUES.md](SPEC-ISSUES.md), the behavior follows the resolution settled there. The other entries are the simplest deterministic behavior that fits the text.
 
 ## Room model
 

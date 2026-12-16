@@ -1,6 +1,6 @@
 # @vdrmd/lint
 
-Checks a data room against the [VDR.md specification](https://vdrmd.org/v/2026-09-draft) (Working Draft `2026-09-draft`).
+Checks a data room against the [VDR.md specification](https://vdrmd.org/spec) (Working Draft `2026-09-draft`).
 
 > **Beta.** General availability is coming soon. Expect rough edges and output wording that changes between releases until then. The JSON output schema is stable.
 
@@ -43,7 +43,7 @@ A `--tiers` file looks like this. `**` matches across folders, `*` and `?` withi
 |---|---|
 | `0` | No errors. Warnings are allowed. |
 | `1` | One or more errors. |
-| `2` | Usage error, or no room root found. |
+| `2` | Usage error, no room root found, or the room could not be read. |
 
 ### Text output
 
@@ -141,7 +141,11 @@ npm run readme      # regenerate the rule table above from rule metadata
 - `fixtures/pass/<rule>/` holds text near a heuristic rule's boundary that must not trigger it.
 - `fixtures/spec/appendix-b/` is the specification's minimal conforming root file, with stubs for what it references.
 
-[`DECISIONS.md`](DECISIONS.md) records the choices made where the specification leaves room. [`SPEC-ISSUES.md`](SPEC-ISSUES.md) lists places where the specification looks wrong or ambiguous.
+[`DECISIONS.md`](DECISIONS.md) records the choices made where the specification leaves room. [`SPEC-ISSUES.md`](SPEC-ISSUES.md) lists places where the specification was wrong or ambiguous, and how each was settled.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Licence
 

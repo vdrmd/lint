@@ -10,27 +10,24 @@ export function parseMarkdown(text: string): Root {
 
 /** The rendered text of a node, without Markdown syntax. */
 export function plainText(node: Nodes): string {
-  switch (node.type) {
-    case 'text':
-    case 'inlineCode':
-      return node.value;
-    case 'break':
-      return '\n';
-    case 'image':
-    case 'imageReference':
-      return node.alt ?? '';
-    case 'html':
-    case 'definition':
-      return '';
-    default:
-      return 'children' in node ? node.children.map(c => plainText(c as Nodes)).join('') : '';
-  }
+  let out = '';
+  visit(node, n => {
+    if (n.type === 'text' || n.type === 'inlineCode') out += n.value;
+    else if (n.type === 'break') out += '\n';
+    else if (n.type === 'image' || n.type === 'imageReference') out += n.alt ?? '';
+  });
+  return out;
 }
 
-/** Calls `fn` for every node, depth first, in document order. */
-export function visit(node: Nodes, fn: (node: Nodes, parent: Parents | null) => void, parent: Parents | null = null): void {
-  fn(node, parent);
-  if ('children' in node) for (const c of node.children) visit(c as Nodes, fn, node as Parents);
+/** Calls `fn` for every node, depth first, in document order. Not recursive, so deep nesting cannot overflow the stack. */
+export function visit(root: Nodes, fn: (node: Nodes, parent: Parents | null) => void): void {
+  const stack: Array<{ node: Nodes; parent: Parents | null }> = [{ node: root, parent: null }];
+  for (let next = stack.pop(); next; next = stack.pop()) {
+    const { node, parent } = next;
+    fn(node, parent);
+    if (!('children' in node)) continue;
+    for (let i = node.children.length - 1; i >= 0; i--) stack.push({ node: node.children[i] as Nodes, parent: node });
+  }
 }
 
 /** Collapses runs of whitespace to one space and trims. */

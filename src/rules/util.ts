@@ -13,7 +13,9 @@ export interface TextRun {
 /** Every prose text node in the body. Code, HTML and definitions are not prose. */
 export function textRuns(file: VdrFile): TextRun[] {
   const runs: TextRun[] = [];
-  const walk = (node: Nodes, inLink: boolean, inHeading: boolean) => {
+  const stack = [{ node: file.tree as Nodes, inLink: false, inHeading: false }];
+  for (let next = stack.pop(); next; next = stack.pop()) {
+    const { node, inLink, inHeading } = next;
     if (node.type === 'text') {
       const start = node.position!.start.offset!;
       const slice = file.body.slice(start, node.position!.end.offset!);
@@ -28,14 +30,15 @@ export function textRuns(file: VdrFile): TextRun[] {
           return positionAt(file.starts, start + (i === -1 ? 0 : i));
         },
       });
-      return;
+      continue;
     }
-    if (!('children' in node)) return;
+    if (!('children' in node)) continue;
     const link = inLink || node.type === 'link' || node.type === 'linkReference';
     const heading = inHeading || node.type === 'heading';
-    for (const c of node.children) walk(c as Nodes, link, heading);
-  };
-  walk(file.tree, false, false);
+    for (let i = node.children.length - 1; i >= 0; i--) {
+      stack.push({ node: node.children[i] as Nodes, inLink: link, inHeading: heading });
+    }
+  }
   return runs;
 }
 

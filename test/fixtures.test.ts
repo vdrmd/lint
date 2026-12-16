@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRoom } from '../src/room.js';
 import { rules } from '../src/rules/index.js';
@@ -139,6 +141,51 @@ test('usage errors exit 2', () => {
   assert.equal(run(`${FIX}/golden/3 - People/3.1 - Headcount Report.txt`).status, 2);
   assert.equal(run().status, 2);
   assert.equal(run(`${FIX}/golden`, '--bogus').status, 2);
+});
+
+function withRoom(body: string, fn: (dir: string) => void) {
+  const dir = mkdtempSync(join(tmpdir(), 'vdrmd-lint-'));
+  try {
+    writeFileSync(join(dir, 'VDR.md'), `---\nTitle: A\n---\n\n# A\n\n${body}\n`);
+    fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('YAML aliases that cannot be resolved are findings, not crashes', () => {
+  const bomb = ['a0: &a0 [x, x, x, x, x, x, x, x, x]'];
+  for (let i = 1; i < 9; i++) bomb.push(`a${i}: &a${i} [${Array(9).fill(`*a${i - 1}`).join(', ')}]`);
+  for (const yaml of ['note: *unknown', 'a: &a [*a]', bomb.join('\n')]) {
+    withRoom(`### Figure 1: T\n\nSource: @1\n\n\`\`\`yaml\n${yaml}\n\`\`\``, dir => {
+      const { status, out } = json(dir, ...TODAY);
+      assert.ok(out.findings.some(f => f.rule === 'figure-format'), yaml);
+      assert.equal(status, 1);
+    });
+  }
+});
+
+test('deeply nested Markdown does not overflow the stack', () => {
+  withRoom(`${'> '.repeat(5000)}text`, dir => {
+    const r = run(dir, ...TODAY);
+    assert.equal(r.stderr, '');
+    assert.equal(r.status, 1);
+  });
+});
+
+test('an unreadable folder exits 2 without a stack trace', { skip: process.platform === 'win32' || process.getuid?.() === 0 }, () => {
+  withRoom('', dir => {
+    const locked = join(dir, 'locked');
+    mkdirSync(locked);
+    chmodSync(locked, 0);
+    try {
+      const r = run(dir, ...TODAY);
+      assert.equal(r.status, 2);
+      assert.match(r.stderr, /^vdrmd-lint: EACCES.*locked'\n$/);
+    } finally {
+      chmodSync(locked, 0o700);
+    }
+  });
 });
 
 test('the README rule table is generated from rule metadata', () => {

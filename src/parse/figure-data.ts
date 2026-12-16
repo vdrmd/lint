@@ -5,9 +5,17 @@ export type FigureData = { ok: true; format: 'yaml' | 'json' | 'csv'; value: unk
 
 export function parseFigureData(format: 'yaml' | 'json' | 'csv', text: string): FigureData | { ok: false; message: string } {
   if (format === 'yaml') {
-    const doc = parseDocument(text, { strict: true, uniqueKeys: true, prettyErrors: false });
-    if (doc.errors.length) return { ok: false, message: squashError(doc.errors[0].message) };
-    return { ok: true, format, value: doc.toJS() };
+    try {
+      const doc = parseDocument(text, { strict: true, uniqueKeys: true, prettyErrors: false });
+      if (doc.errors.length) return { ok: false, message: squashError(doc.errors[0].message) };
+      const value: unknown = doc.toJS();
+      // Rules read the data as JSON, which an alias to its own parent cannot become.
+      JSON.stringify(value);
+      return { ok: true, format, value };
+    } catch (e) {
+      // Aliases are only resolved by toJS, which throws on unknown or excessive ones.
+      return { ok: false, message: squashError((e as Error).message) };
+    }
   }
   if (format === 'json') {
     try {
